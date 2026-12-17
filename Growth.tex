@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=deep]{hyperref}
+\definecolor{deep}{HTML}{006560}
+\definecolor{ink}{HTML}{182F41}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}\textbf{A400093}\quad SUBSET SUMS}
+\fancyhead[R]{\sffamily\small\color{ink}17 December 2026 (UTC)}
+\fancyfoot[L]{\sffamily\small\color{deep}Research note\quad / \quad AI-assisted draft}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.47em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\head}[1]{\par\medskip{\large\color{deep}\sffamily\bfseries #1}\par\smallskip}
+\newcommand{\key}[1]{{\bfseries\color{deep}#1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\coeff}[1]{[x^{#1}]}
+\newcommand{\half}{\tfrac12}
+\newcommand{\oa}{\href{https://oeis.org/A400093}{OEIS A400093}}
+\hypersetup{pdftitle={Superpolynomial growth of a recursive subset-sum sequence},pdfsubject={OEIS A400093}}
+\raggedbottom
+\begin{document}\color{ink}
+{\fontsize{22}{26}\selectfont\bfseries Superpolynomial growth of a recursive\\[3pt]subset-sum sequence\par}
+\medskip
+\key{Abstract.} We prove the growth conjecture in Buyun Shentu's \oa. A signed coefficient estimate bounds the growth of consecutive terms from above. This makes it possible to reserve only logarithmically many indices to fill gaps in subset sums. The remaining indices give a lower bound that exceeds every fixed power of the index. The proof uses a reproducible finite check through 4000.
+
+\head{1\quad Statement and strategy}
+Set $a_1=1$, $a_2=2$, $a_3=3$. For $n\ge4$ put
+\[
+ a_n=\#\left\{S\subseteq\{1,\ldots,n-1\}:\sum_{i\in S}a_i=n\right\}
+     =\coeff n\prod_{i=1}^{n-1}(1+x^{a_i}).
+\]
+Equal weights retain distinct indices. All logarithms are natural.
+
+\key{Theorem.} For every real $d>0$,
+\[
+   \lim_{n\to\infty}\frac{a_n}{n^d}=+\infty .
+\]
+More precisely, for every $B>0$ we have $\log a_n/(\log n)^B\to+\infty$.
+We also obtain the two uniform bounds
+\begin{equation}
+ a_n>n\quad(n\ge8),\qquad 20a_{k+1}\le21a_k\quad(k\ge78).
+\end{equation}
+
+Shentu's entry uses a conditional consecutive-term bound to locate several weights between $n/2$ and $3n/4$. We adapt that argument to obtain eight such weights and use them to prove the bound itself by induction. The separate conjecture of strict increase from index 15 remains open in this note.
+
+\head{2\quad Two coefficient arrays}
+For a list of positive weights $b_1\le\cdots\le b_L$, let $P_j(t)=\coeff t\prod_{i=1}^j(1+x^{b_i})$, with $P_j(t)=0$ for $t<0$. Consider either array
+\[
+ F_j(t)=115P_j(t)\qquad\text{or}\qquad F_j(t)=21P_j(t-1)-20P_j(t).
+\]
+Thus $F_0(t)=0$ for $t>1$, and adding one factor gives
+\begin{equation}
+ F_j(t)-F_{j-1}(t)=F_{j-1}(t-b_j).
+\end{equation}
+If $0\le r<b_j$, every remaining weight exceeds $r$, so $F_{j-1}(r)=F_L(r)$. This equality is the reason for sorting the weights.
+
+\newpage
+\head{3\quad Propagation of the coefficient bounds}
+\key{Lemma.} Fix $N>4000$. Suppose that for every integer $4000<t\le N$, at most $t$ weights lie in $[1,t]$, and at least eight weights belong to $(t/2,3t/4]$. Assume that $F$ satisfies (2), the initial condition above and the following finite inequalities.
+\begin{align*}
+ F_L(t)&\ge-230 &&(0\le t\le4000),\\
+ F_L(t)&\ge230t &&(200\le t\le4000),\\
+ F_j(t)&\ge0 &&(79\le t\le4000,\quad 0\le j\le L).
+\end{align*}
+Then for every $4000<t\le N$, all $F_j(t)$ are nonnegative and $F_L(t)\ge230t$.
+
+\key{Proof.} Induct strongly on $t$, proving both conclusions together. Fix $t>4000$ and expand a prefix by (2). There are three ranges for $w=b_j$.
+
+\smallskip
+\key{Small weights.} For $w\le3t/4$ the residual degree $r=t-w$ satisfies $t/4\le r<t$. The induction hypothesis or a finite inequality gives $F_{j-1}(r)\ge0$.
+
+\key{Eight contributions.} Within this range, when $w>t/2$ we have $r<w$. Hence the summand is $F_L(r)\ge230r\ge230t/4$, since $r\ge200$. At least eight indices contribute this much in the full list.
+
+\key{Larger weights.} For $3t/4<w\le t$ we still have $0\le r<w$. Each summand equals $F_L(r)\ge-230$ by the base check or induction. For $w>t$ it vanishes.
+
+Every prefix ending at or below $3t/4$ therefore has nonnegative coefficient. Every prefix containing a weight above $3t/4$ contains all eight specified indices. Even charging a loss of 230 for each of the at most $t$ active weights, such a prefix has
+\[
+ F_j(t)\ \ge\ 8\cdot\frac{230t}{4}-230t=230t .
+\]
+The same estimate holds for the full list whether or not it contains a weight above $3t/4$. This completes the induction. \hfill$\square$
+
+\head{4\quad Application to the recursive sequence}
+The checks in Section 6 establish (1) through $a_{4000}$, together with $a_{78}=1972$. Suppose (1) holds through $a_{N-1}$ for $N>4000$. Sort the first $L=N-1$ weights. For $4000<t\le N$, any original index $i\ge t$ represented in this list has $a_i>i\ge t$. This gives the required bound on the number of active weights. All indices $i\ge4000$ in the list have weight above 4000. Consequently the finite checks for the first 4000 weights apply to this list as well, including all its sorted prefixes.
+\newpage
+\head{4\quad Application to the recursive sequence \enspace{\small (continued)}}
+To count the eight weights, return to the original index order. For each $4000<t\le N$, take the last $k\in[78,L]$ with $a_k\le t/2$. This exists since $a_{78}=1972$, and $k<L$ since $a_L\ge N$. For $1\le j\le8$ with $k+j\le L$, the inductive ratio bound gives
+\[
+ \frac t2<a_{k+j}\le\left(\frac{21}{20}\right)^j a_k
+             \le\left(\frac{21}{20}\right)^8\frac t2<\frac{3t}{4}.
+\]
+The strict lower bound uses the choice of the last index. If $L-k\le8$, the upper bound would contradict $a_L\ge N$. Thus all eight indices exist.
+
+Apply the lemma at $t=N$ to both arrays. By definition $P_L(N)=a_N$, while $P_L(N-1)=a_{N-1}$ since the final chronological factor has degree $a_{N-1}\ge N$. Therefore
+\[
+ a_N\ge2N,\qquad 21a_{N-1}-20a_N\ge230N.
+\]
+This proves (1) for all indices, with no assumption of monotonicity.
+
+\head{5\quad From gap filling to superpolynomial growth}
+\key{A small reserve.} For $n>4000$ select a set $R\subseteq\{1,\ldots,n-1\}$ whose subset sums contain every integer from 0 to $n$. Begin with indices 1 through 78, of total weight $S=37227$. Their subset sums fill $[0,S]$ by Section 6. In general a new weight $w\le S+1$ preserves this property, since $[0,S]$ and $[w,w+S]$ leave no integer gap.
+
+While $S<n$, scan subsequent indices in order. Select $w=a_i$ if $w>S/2$ and then increase $S$ by $w$. After processing each index $i$ we maintain $a_i\le S/2$, true initially at 78. Indeed before the update $w\le(21/20)a_{i-1}\le21S/40<S$. Thus selection is safe and $w\le(S+w)/2$ for the new total. A skipped weight already satisfies the invariant. By $i=n-1$ we must have stopped, since $a_{n-1}\ge n$. Each selection after index 78 multiplies $S$ by more than $3/2$, so $|R|=O(\log n)$.
+
+\key{Many choices outside the reserve.} If $m<n$ and $\sum_{i\le m}a_i\le n$, every subset of $\{1,\ldots,m\}\setminus R$ can be completed to a sum of $n$ using only $R$. Distinct starting subsets give distinct completions by intersection with the complement of $R$. Hence
+\begin{equation}
+ \log a_n\ge (m-|R|)\log 2.
+\end{equation}
+
+\newpage
+\head{5\quad Completing the growth argument}
+Suppose $a_i\ge c i^p$ for all $i\ge1$, with $p\ge1$ and $c>0$. This holds for $p=1$ by (1) and positivity of the initial terms. If $h$ indices contribute to a sum $r$, then
+\[
+ r\ge c\sum_{j=1}^h j^p\ge\frac{c}{p+1}h^{p+1}.
+\]
+Thus a subset counted by $a_r$ has at most $H=\lfloor((p+1)r/c)^{1/(p+1)}\rfloor$ elements. Write the indices in increasing order and pad on the right with zeros to length $H$. For $r\ge4$ this gives at most $r^H$ words over $\{0,\ldots,r-1\}$. In particular
+\[
+ \log a_r=O\big(r^{1/(p+1)}\log(r+1)\big).
+\]
+For any fixed $1<q<p+1$, set $m=\lfloor(\log n)^q\rfloor$. Uniformly for $1\le i\le m$ this bound gives $\log a_i=o(\log n)$, so $\sum_{i\le m}a_i\le m\sqrt n\le n$ eventually. Equation (3) gives
+\[
+ \liminf_{n\to\infty}\frac{\log a_n}{(\log n)^q}\ge\log 2.
+\]
+Taking $p=1$ and $q=3/2$ proves $a_n/n^d\to\infty$ for every fixed $d>0$. Now we may take any $p\ge1$, reducing $c$ for finitely many initial terms. Choosing $p$ and $q$ so that $p+1>q>\max\{1,B\}$ proves the stronger assertion. \hfill$\square$
+
+\head{6\quad Reproducible finite check}
+Start with $P[0]=1$ and $P[1],\ldots,P[4000]=0$. For $i=1,\ldots,4000$, take $w=i$ for $i\le3$ and $w=P[i]$ otherwise. Record $a_i=w$. Update $P[t]\gets P[t]+P[t-w]$ for $t=4000,\ldots,w$ in descending order. Continue even when $w>4000$. Check $a_i\ge2i$ for $200\le i\le4000$, and $a_i>i$ and $P[i]=a_i$ for $8\le i\le4000$ in the final array. Check $a_i\le1+\sum_{j<i}a_j$ through 78. Rebuild the product in sorted order to check every prefix in Section 3.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity for the signed array $D(t)=21P[t-1]-20P[t]$ & Exact value\\\midrule
+$\min_{0\le t\le4000}D(t)$, with $P[-1]=0$ & $-229$\\
+$\min_{200\le t\le4000}(D(t)-230t)$ & $2356$\\
+Active factors and signed prefix checks & $94$ and $368668$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The companion programs \texttt{check.py} and \texttt{independent.py} use descending updates and packed integers, respectively. The latter uses base $2^{128}$, safely above $2^{94}$.\\
+\key{Source.} B. Shentu, \oa, \href{https://oeis.org/history/view?seq=A400093&v=11}{revision 11}, approved 14 December 2026. The conjecture and the conditional interval argument are due to Shentu.}
+
+\newpage
+\head{Appendix\quad What the Lean proof checks}
+The theorem \texttt{A400093.superpolynomial} has two hypotheses, \texttt{IsSequence} and \texttt{Seed}. The former is the recurrence in Section 1, with one-based indexing. The latter contains only finite tests on the first 4000 terms, verified separately by the two programs. The resulting proof is computer-assisted. The Lean kernel checks the deduction from these hypotheses. The stronger bound involving arbitrary powers of $\log n$ in Section 5 is a separate argument on paper.
+
+\key{The first stage.} The theorem \texttt{uniform\_bounds} proves (1) using both arrays in Section 2. The proof includes the permutation invariance of the product, the bound on the number of active indices, and the transfer of the sorted prefix checks to longer lists.
+
+\key{A quantitative counting bound.} Write $S_m=\sum_{i=1}^m a_i$. For $78\le m<n$ and $S_m\le n$, the theorem \texttt{many} gives
+\[
+                         2^m\le 2^{78}n^2 a_n.
+\]
+Indeed, perform the reserve construction through index $m$. If $r$ indices have been selected, their total is at most $n$ and its square more than doubles on each selection after the first 78. Thus $2^r\le2^{78}n^2$. Add all indices from $m+1$ through $n-1$ to the reserve. Its consecutive coverage persists by (1), and the $m-r$ free indices still provide $2^{m-r}$ choices.
+
+\key{An alternative last step.} The Lean argument uses a weighted estimate in place of the word count on page 4. Take $R>1$ and put $q=1/R$. For all $t,L\ge0$,
+\[
+ q^t\coeff t\prod_{i=1}^L(1+x^{a_i})
+ \ \le\ \prod_{i=1}^L(1+q^{a_i})
+ \ \le\ \exp\!\left(8+\frac{1}{1-q}\right).
+\]
+The second inequality uses $1+u\le e^u$ and $a_i>i$ for $i\ge8$. Consequently $a_i\le C_R R^i$, and summing a geometric progression gives $S_m\le D_R R^m$.
+
+Fix a nonnegative integer $K$ and choose $R$ with $R^{K+3}=2$. For $n\ge37227$, take the last $m$ with $S_m\le n$. Then $78\le m<n$ since $a_n>n$. Combining the two bounds gives
+\[
+ n^{K+3}<S_{m+1}^{K+3}\le D_R^{K+3}2^{m+1}
+                  \le 2^{79}D_R^{K+3}n^2a_n .
+\]
+For any real $d$, choosing $K>d$ shows that $a_n/n^d$ is at least a positive constant times $n$ for all large $n$, as required.
+\end{document}

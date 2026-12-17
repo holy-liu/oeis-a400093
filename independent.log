@@ -1,0 +1,3 @@
+PASS - packed integer products and reverse factor removal
+active factors, sum of first 78, largest possible coefficient bound: 94 37227 19807040628566084398385987584
+SHA256 of comma-separated a(1)..a(4000): 6db4807a889d6a099faeaf5115dc0d47ad1f1da33b3842219138964b5d60bb73

@@ -1,0 +1,7 @@
+PASS - exact finite certificate through 4000
+factors, last active weight, a(78), a(4000): 94 3887 1972 122327465630551
+min D, min(D(t) - 230t) for t >= 200: -229 2356
+prefix inequalities checked (excluding empty prefix): 368668
+SHA256 of comma-separated a(1)..a(4000): 6db4807a889d6a099faeaf5115dc0d47ad1f1da33b3842219138964b5d60bb73
+Extended check passed through 50000 with a(limit) = 2517249123575568431289829890
+Count of failures of strict increase for 15 <= i < limit (experiment only): 0
